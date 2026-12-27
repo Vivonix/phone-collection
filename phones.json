@@ -36,5 +36,18 @@
     "condition": "Cracked screen",
     "image": "https://github.com/Vivonix/phone-collection/blob/main/images/S8.png?raw=true",
     "id": "samsung-galaxy-s8-my69y4dp"
+  },
+  {
+    "brand": "Samsung",
+    "model": "Galaxy S8 Plus",
+    "year": 2017,
+    "price": 0,
+    "os": "Android 15 (LineageOS)",
+    "condition": "Cracked back / Broken SIM card tray",
+    "image": "https://github.com/Vivonix/phone-collection/blob/main/images/S8P.webp?raw=true",
+    "specs": {
+      "Model": "SM-G955F"
+    },
+    "id": "samsung-galaxy-s8-plus-my6cdtwi"
   }
 ]
