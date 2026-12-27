@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>viv's phone collection</title>
+  <meta name="description" content="Viv's Phone Collection ><" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    const saved = localStorage.getItem("theme");
+    if (saved) document.documentElement.dataset.theme = saved;
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>viv's phone collection</h1>
+        <p class="subtitle"><span id="count">0</span> phones and more to come in the future! ^^<span id="total"></span></p>
+      </div>
+      <div class="header-actions">
+        <button id="edit-toggle" class="icon-btn" aria-label="edit collection" title="edit collection">✏️</button>
+        <button id="theme-toggle" class="icon-btn" aria-label="toggle dark mode" title="toggle dark mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <div class="edit-only edit-bar">
+        <button id="add-btn" class="btn primary">＋ Add phone</button>
+        <button id="settings-btn" class="btn">⚙️ GitHub settings</button>
+      </div>
+      <label class="sort-label">
+        Sort by
+        <select id="sort">
+          <option value="year-desc">Year (newest first)</option>
+          <option value="year-asc">Year (oldest first)</option>
+          <option value="brand-asc">Brand (A–Z)</option>
+          <option value="brand-desc">Brand (Z–A)</option>
+          <option value="price-desc">Price (highest first)</option>
+          <option value="price-asc">Price (lowest first)</option>
+        </select>
+      </label>
+    </div>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Add / edit phone -->
+  <dialog id="phone-dialog">
+    <button class="icon-btn close" aria-label="Close">✕</button>
+    <form id="phone-form" method="dialog">
+      <h2 id="phone-form-title">Add phone</h2>
+      <div class="form-row">
+        <label>Brand *<input name="brand" required placeholder="Nokia" /></label>
+        <label>Model *<input name="model" required placeholder="Lumia 920" /></label>
+      </div>
+      <div class="form-row">
+        <label>Year *<input name="year" type="number" min="1970" max="2100" required placeholder="2012" /></label>
+        <label>OS<input name="os" placeholder="Windows Phone 8" /></label>
+      </div>
+      <div class="form-row">
+        <label>Condition<input name="condition" placeholder="Working / Cracked screen" /></label>
+        <label>Price paid<input name="price" type="number" min="0" step="0.01" placeholder="25 (0 = free/gift)" /></label>
+      </div>
+      <label>Image URL<input name="image" placeholder="https://… or images/lumia-920.jpg" /></label>
+      <label>Specs <small>(one per line, e.g. <code>RAM: 1 GB</code>)</small>
+        <textarea name="specs" rows="4" placeholder="Display: 4.5&quot; 1280×768&#10;Chip: Snapdragon S4&#10;RAM: 1 GB"></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="button" class="btn cancel">Cancel</button>
+        <button type="submit" class="btn primary">Save to GitHub</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- GitHub settings -->
+  <dialog id="settings-dialog">
+    <button class="icon-btn close" aria-label="Close">✕</button>
+    <form id="settings-form" method="dialog">
+      <h2>GitHub settings</h2>
+      <p class="hint">
+        Changes are committed straight to <code>phones.json</code> in your repo. You need a
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
+        that only has access to this repo, with <b>Contents: Read and write</b> permission.
+        The token is stored only in this browser.
+      </p>
+      <div class="form-row">
+        <label>Owner (username) *<input name="owner" required placeholder="vivian" /></label>
+        <label>Repository *<input name="repo" required placeholder="phone-collection" /></label>
+      </div>
+      <div class="form-row">
+        <label>Branch<input name="branch" placeholder="main" /></label>
+        <label>File path<input name="path" placeholder="phones.json" /></label>
+      </div>
+      <label>Token *<input name="token" type="password" required autocomplete="off" placeholder="github_pat_…" /></label>
+      <div class="form-actions">
+        <button type="button" class="btn danger" id="forget-btn">Forget token</button>
+        <button type="submit" class="btn primary">Save &amp; connect</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <footer class="site-footer">
+    <div class="container">'made by vivi <3 · hosted on github pages'</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[
+  {
+    "brand": "Nothing",
+    "model": "Phone (2a)",
+    "year": 2024,
+    "price": 200,
+    "os": "Nothing OS 5.0 (Android 17)",
+    "condition": "(Daily Driver) Works perfectly, damage on the right corner",
+    "image": "https://github.com/Vivonix/phone-collection/blob/main/images/NP2a.png?raw=true",
+    "specs": {
+      "Model": "A142",
+      "Storage / RAM": "256GB / 12GB"
+    },
+    "id": "nothing-phone-2a-my4zql8c"
+  },
+  {
+    "brand": "Samsung",
+    "model": "Galaxy S21 FE",
+    "year": 2022,
+    "price": 350,
+    "os": "One UI 8",
+    "condition": "Working perfectly, cosmetic damage on screen",
+    "image": "https://github.com/Vivonix/phone-collection/blob/main/images/S21FE.webp?raw=true",
+    "specs": {
+      "Model": "SM-G990B/DS",
+      "Storage / RAM": "256GB / 8GB"
+    },
+    "id": "samsung-galaxy-s21-fe-my51fkud"
+  }
+]
