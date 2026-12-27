@@ -255,7 +255,7 @@ async function setEditing(on) {
     try {
       toast("Loading latest data from GitHub…", false, true);
       state.phones = (await fetchRemote()).phones;
-      toast("✏️ Edit mode on");
+      toast("Edit mode on!");
     } catch (err) {
       toast("❌ " + err.message, true);
     }
