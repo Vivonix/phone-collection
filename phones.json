@@ -26,5 +26,15 @@
       "Storage / RAM": "256GB / 8GB"
     },
     "id": "samsung-galaxy-s21-fe-my51fkud"
+  },
+  {
+    "brand": "Samsung",
+    "model": "Galaxy S8",
+    "year": 2017,
+    "price": 0,
+    "os": "One UI 1",
+    "condition": "Cracked screen",
+    "image": "https://github.com/Vivonix/phone-collection/blob/main/images/S8.png?raw=true",
+    "id": "samsung-galaxy-s8-my69y4dp"
   }
 ]
